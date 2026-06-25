@@ -6,14 +6,13 @@ export default defineConfig({
   assetsInclude: ['**/*.mp4'],
   build: {
     target: 'esnext',
-    minify: 'terser',
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three'],
-          r3f: ['@react-three/fiber', '@react-three/drei', '@react-three/postprocessing'],
-          gsap: ['gsap'],
-          motion: ['framer-motion'],
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('node_modules/@react-three')) return 'r3f';
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/framer-motion')) return 'motion';
         }
       }
     }

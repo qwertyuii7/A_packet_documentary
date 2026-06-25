@@ -16,9 +16,20 @@ export function useScrollProgress() {
       return Math.min(1, Math.max(0, scrollPercent));
     });
 
-    // Calculate current section (9 sections)
-    const sectionIndex = Math.min(8, Math.floor(scrollPercent * 9));
-    setCurrentSection(sectionIndex);
+    // Calculate current section using actual DOM element positions
+    const sections = document.querySelectorAll('.section');
+    const viewportCenter = scrollTop + window.innerHeight / 2;
+    
+    let active = 0;
+    sections.forEach((section, i) => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (viewportCenter >= top && viewportCenter < bottom) {
+        active = i;
+      }
+    });
+    
+    setCurrentSection(active);
   }, []);
 
   useEffect(() => {
